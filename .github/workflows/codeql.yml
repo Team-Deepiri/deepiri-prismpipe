@@ -1,20 +1,19 @@
 name: CodeQL
 
+# Manual-only. Not wired into CI, and nothing it does is required to merge.
+#
+# This workflow fails on every automatic run with:
+#
+#   ##[error]Advanced Security must be enabled for this repository to use
+#   code scanning.
+#
+# The repo is private and Team-Deepiri is on the Free plan, which does not
+# include GitHub Advanced Security -- required to upload SARIF results for a
+# private repo. The analysis itself runs fine; only the upload is rejected.
+# Same fix already shipped on deepiri-norozo, deepiri-sorge, deepiri-platform.
+# To re-enable: turn on Advanced Security for the repo, then restore the
+# pull_request / push / schedule triggers below.
 on:
-  push:
-    branches: [main, dev]
-    paths-ignore:
-      - '**/*.md'
-      - 'docs/**'
-      - '.gitignore'
-      - 'LICENSE*'
-  pull_request:
-    branches: [main, dev]
-    paths-ignore:
-      - '**/*.md'
-      - 'docs/**'
-      - '.gitignore'
-      - 'LICENSE*'
   workflow_dispatch:
 
 permissions:
