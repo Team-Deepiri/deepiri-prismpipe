@@ -23,7 +23,10 @@ concurrency:
 
 jobs:
   gate:
-    runs-on: [self-hosted, deepiriprodvm]
+    # GitHub-hosted, not the self-hosted deepiriprodvm runner: this workflow runs on EVERY pull request,
+    # including from forks/unreviewed branches, and deepiriprodvm IS the production VM (same box serving
+    # live traffic). Running arbitrary PR code there gives it execution access to prod.
+    runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.result.outputs.should_run }}
     steps:
@@ -77,7 +80,10 @@ jobs:
     needs: gate
     if: needs.gate.outputs.should_run == 'true'
     timeout-minutes: 20
-    runs-on: [self-hosted, deepiriprodvm]
+    # GitHub-hosted, not the self-hosted deepiriprodvm runner: this workflow runs on EVERY pull request,
+    # including from forks/unreviewed branches, and deepiriprodvm IS the production VM (same box serving
+    # live traffic). Running arbitrary PR code there gives it execution access to prod.
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
@@ -118,7 +124,10 @@ jobs:
     needs: gate
     if: needs.gate.outputs.should_run == 'true'
     timeout-minutes: 20
-    runs-on: [self-hosted, deepiriprodvm]
+    # GitHub-hosted, not the self-hosted deepiriprodvm runner: this workflow runs on EVERY pull request,
+    # including from forks/unreviewed branches, and deepiriprodvm IS the production VM (same box serving
+    # live traffic). Running arbitrary PR code there gives it execution access to prod.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
